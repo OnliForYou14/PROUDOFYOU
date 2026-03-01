@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proud of You 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #2a1f5e, #1e1e3f 40%, #120f2c);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Subtle animated glow background */
+body::before {
+    content: "";
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,102,204,0.15), transparent 60%);
+    animation: moveGlow 15s linear infinite;
+    z-index: 0;
+}
+
+@keyframes moveGlow {
+    0% { transform: translate(-25%, -25%) rotate(0deg); }
+    100% { transform: translate(-25%, -25%) rotate(360deg); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    margin: 60px auto;
+    padding: 60px 30px;
+    max-width: 900px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.08);
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255, 102, 204, 0.3);
+    animation: fadeIn 2s ease-in;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #ffb3ff, #ff66cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+p {
+    font-size: 1.2em;
+    max-width: 800px;
+    margin: 20px auto;
+    line-height: 1.8;
+    color: #f2e6ff;
+}
+
+.highlight {
+    color: #ffb3ff;
+    font-weight: bold;
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 30px;
+    font-size: 1em;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff66cc, #a855f7);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 0 20px rgba(255,102,204,0.6);
+    animation: pulse 2s infinite;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255,102,204,1);
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 15px rgba(255,102,204,0.5); }
+    50% { box-shadow: 0 0 30px rgba(255,102,204,0.9); }
+    100% { box-shadow: 0 0 15px rgba(255,102,204,0.5); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Extra message animation */
+#extraMessage {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.8s ease;
+}
+
+.show {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 8s linear infinite;
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Click burst hearts */
+.burst {
+    position: fixed;
+    font-size: 18px;
+    animation: burst 1s ease-out forwards;
+}
+
+@keyframes burst {
+    0% { opacity: 1; transform: scale(1) translateY(0); }
+    100% { opacity: 0; transform: scale(1.5) translateY(-80px); }
+}
+
+@media(max-width: 600px){
+    h1 { font-size: 2.2em; }
+    p { font-size: 1em; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>I'm So Proud of You 💜</h1>
+
+    <p>
+        Watching you grow into the woman you are today has been one of the most beautiful things 
+        I’ve ever witnessed. You’ve come so far, faced so much, and yet you carry yourself with 
+        <span class="highlight">strength, grace, and quiet determination</span>.
+    </p>
+
+    <p>
+        Moving to Australia wasn’t just a change of location. It was courage. 
+        It was stepping into the unknown and choosing growth over comfort. 
+        And look at you now, absolutely thriving.
+    </p>
+
+    <p>
+        Every achievement, every small win, every challenge you’ve overcome there 
+        makes me admire you even more. You are building your future with your own hands, 
+        and you’re doing it so beautifully.
+    </p>
+
+    <p>
+        No matter how far the distance is, I see your effort. I see your resilience. 
+        And I am endlessly proud of you.
+    </p>
+
+    <button onclick="showMessage(event)">Click Here 💌</button>
+
+    <p id="extraMessage" style="display:none; margin-top:30px; font-size:1.3em;">
+        You are not just doing well, you are becoming unstoppable.  
+        And I’ll always be your biggest supporter.
+        I LOVEEEEE YOUUUUUUUU SOOOOO MUCHHHHHHH 💜
+    </p>
+</div>
+
+<script>
+function showMessage(event) {
+    const msg = document.getElementById("extraMessage");
+    msg.style.display = "block";
+    setTimeout(() => msg.classList.add("show"), 10);
+
+    // Heart burst effect
+    for(let i = 0; i < 8; i++){
+        const heart = document.createElement("div");
+        heart.classList.add("burst");
+        heart.innerHTML = "💜";
+        heart.style.left = event.clientX + "px";
+        heart.style.top = event.clientY + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    }
+}
+
+/* Floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💜";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
